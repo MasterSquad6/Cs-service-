@@ -1,0 +1,66 @@
+import { CustomerProfile, TreeScenarioNode } from './types';
+
+export const kamal_pasha: CustomerProfile = {
+  id: "kamal-120",
+  name: "Kamal Pasha",
+  phone: "01822334499",
+  initials: "KP",
+  color: "bg-gray-800",
+  orderHistory: [
+    { id: "ORD-120", status: "Delivered", date: "2024-04-26", items: ["Men's Leather Wallet"], total: "৳১২৫০" }
+  ],
+  issueType: "Feedback",
+  mood: "polite",
+  tailMessage: "মানিব্যাগটা একদম অরিজিনাল লেদার ভাই!",
+  tree: {
+    customer: [
+      "আসসালামু আলাইকুম। ভাই মানিব্যাগটা হাতে পেলাম। লোগো আর ফিনিশিংটা চমৎকার।" ,
+      "আপনারা কি নেক্সট ইদে কোনো ডিসকাউন্ট দিবেন জ্যাকেটের ওপর?",
+      "আপনাদের থেকে আগে বেল্ট নিয়েছিলাম ওটাও ভালো ছিল।",
+      "ধন্যবাদ ভাই।"
+    ],
+    replies: [
+      { text: "ওয়ালাইকুম আসসালাম ভাই। জ্বি ইদে আমরা লেদার জ্যাকেটে ১৫% ক্যাশব্যাক রাখছি।", label: "১৫% ইদ ক্যাশব্যাক", next: getStep2() },
+      { text: "ধন্যবাদ ভাই ফিডব্যাক এর জন্য। রিপিট কাস্টমার হিসেবে আপনি লয়্যালটি পয়েন্ট পাবেন।", label: "লয়্যালটি পয়েন্ট আপডেট", next: getStep2() }
+    ]
+  }
+};
+
+function getStep2(): TreeScenarioNode {
+  return {
+    customer: [
+      "লয়্যালটি পয়েন্ট কি করে ইউজ করবো ভাই?",
+      "আপনারা কি ঢাকার বাইরে হোম ডেলিভারি দেন কুরিয়ার ছাড়া?",
+      "আমার এক ফ্রেন্ড জ্যাকেট নিতে চাচ্ছে।",
+      "ধন্যবাদ।"
+    ],
+    replies: [
+      { text: "পয়েন্ট দিয়ে আপনি পরবর্তী কেনাকাটায় ৩% থেকে ১০% ডিসকাউন্ট নিতে পারবেন।", label: "পয়েন্ট ডিসকাউন্ট গাইড", next: getStep3() },
+      { text: "ঢাকার বাইরে রেডএক্স দিয়ে হোম ডেলিভারি করি ভাই। কুরিয়ার অফিসে যাওয়ার দরকার নেই।", label: "হ্যান্ড ডেলিভারি ক্যুরিয়ার", next: getStep3() }
+    ]
+  };
+}
+
+function getStep3(): TreeScenarioNode {
+  return {
+    customer: [
+      "আচ্ছা আমি ফ্রেন্ড কে বলছি তাহলে আপনাদের পেজে নক দিতে।" ,
+      "আপনাদের সার্ভিস সবসময় এমন ভালো রাখবেন।" ,
+      "ধন্যবাদ ভাই।" ,
+      "Chat Ended."
+    ],
+    replies: [
+      { text: "জ্বি ভাই আমরা সব সময় কোয়ালিটি নিশ্চিত করার চেষ্টা করি। ধন্যবাদ।", label: "কোয়ালিটি কনফার্মেশন ও বিদায়", next: getStep4() }
+    ]
+  };
+}
+
+function getStep4(): TreeScenarioNode {
+  return {
+    customer: [
+      "থ্যাংক ইউ।" ,
+      "Chat Ended."
+    ],
+    replies: []
+  };
+}
